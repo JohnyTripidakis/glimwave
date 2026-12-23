@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Νεκρές ζώνες WiFi: πώς τις βρίσκεις και πού μπαίνει ο router ή το mesh</title>
+<meta name="description" content="Πρακτικός οδηγός για τις νεκρές ζώνες WiFi στο σπίτι: τι σημαίνουν τα dBm, τι κόβει το σήμα, πώς μετράς δωμάτιο-δωμάτιο και πού μπαίνει router, access point ή mesh.">
+<link rel="canonical" href="https://johnytripidakis.github.io/glimwave/el/nekres-zones-wifi/">
+<link rel="alternate" hreflang="en" href="https://johnytripidakis.github.io/glimwave/wifi-dead-zones/">
+<link rel="alternate" hreflang="el" href="https://johnytripidakis.github.io/glimwave/el/nekres-zones-wifi/">
+<link rel="alternate" hreflang="x-default" href="https://johnytripidakis.github.io/glimwave/wifi-dead-zones/">
+<link rel="icon" href="../../img/icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="el_GR">
+<meta property="og:title" content="Νεκρές ζώνες WiFi: πώς τις βρίσκεις και πού μπαίνει το mesh">
+<meta property="og:description" content="Τι σημαίνουν τα dBm, τι κόβει το σήμα και πού μπαίνει router, access point ή mesh.">
+<meta property="og:image" content="https://johnytripidakis.github.io/glimwave/img/og.jpg">
+<meta property="og:url" content="https://johnytripidakis.github.io/glimwave/el/nekres-zones-wifi/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Νεκρές ζώνες WiFi: πώς τις βρίσκεις και πού μπαίνει ο router ή το mesh",
+  "inLanguage": "el",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "author": {"@type": "Organization", "name": "Glimwave", "url": "https://johnytripidakis.github.io/glimwave/"},
+  "image": "https://johnytripidakis.github.io/glimwave/img/og.jpg",
+  "mainEntityOfPage": "https://johnytripidakis.github.io/glimwave/el/nekres-zones-wifi/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "el",
+  "mainEntity": [
+    {"@type": "Question", "name": "Πόσο σήμα WiFi είναι αρκετό;",
+     "acceptedAnswer": {"@type": "Answer", "text": "Γύρω στα -67 dBm ή καλύτερα είναι καλό για βιντεοκλήσεις και streaming. Από -67 έως -75 dBm δουλεύει αλλά κόβει πότε-πότε. Κάτω από -75 dBm, και ειδικά κάτω από -80 dBm, είναι πρακτικά νεκρή ζώνη."}},
+    {"@type": "Question", "name": "Πού βάζω το mesh ή τον repeater;",
+     "acceptedAnswer": {"@type": "Answer", "text": "Όχι μέσα στη νεκρή ζώνη. Περίπου στη μέση ανάμεσα στον router και στο αδύναμο σημείο, εκεί που το σήμα του router είναι ακόμα γύρω στα -65 dBm ή καλύτερα. Αν ο κόμβος παίρνει καλώδιο (ενσύρματο backhaul), μπαίνει κατευθείαν στο αδύναμο σημείο."}},
+    {"@type": "Question", "name": "Γιατί χάθηκε το WiFi στο μπαλκόνι μετά τα νέα κουφώματα;",
+     "acceptedAnswer": {"@type": "Answer", "text": "Τα ενεργειακά τζάμια (low-E) έχουν λεπτή μεταλλική επίστρωση που ανακλά το WiFi, ειδικά τα 5 GHz. Ένας πιο δυνατός router μέσα σπάνια βοηθά. Λύση: access point δίπλα σε τμήμα τοίχου που δεν είναι τζάμι, ή outdoor access point στο μπαλκόνι με καλώδιο από μέσα."}},
+    {"@type": "Question", "name": "Φταίει το WiFi ή η σύνδεση;",
+     "acceptedAnswer": {"@type": "Answer", "text": "Κάνε speed test δίπλα στον router και μετά στο αργό δωμάτιο. Αν είναι αργό και δίπλα στον router, φταίει η γραμμή ή ο router. Αν είναι γρήγορο δίπλα και αργό στο δωμάτιο, φταίει η κάλυψη WiFi."}},
+    {"@type": "Question", "name": "Μπορώ να βάλω έναν παλιό router (π.χ. H300s) ως δεύτερο access point;",
+     "acceptedAnswer": {"@type": "Answer", "text": "Ναι. Καλώδιο ή powerline από τον κύριο router σε LAN θύρα του παλιού (όχι WAN), DHCP off, σταθερή IP στο ίδιο δίκτυο εκτός εύρους DHCP, και ίδιο όνομα και κωδικό WiFi σε διαφορετικό κανάλι."}}
+  ]
+}
+</script>
+<style>
+  :root {
+    --bg: #0b1614; --bg2: #102320; --text: #e8f1ef; --muted: #a7bdb8;
+    --accent: #3fd6b0; --accent-ink: #062a22; --line: #21423b;
+    --good: #3ccf7a; --mid: #f2b33d; --bad: #ef5b4c;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 17px/1.7 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--accent); }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 22px; }
+  header.top { display: flex; align-items: center; gap: 12px; padding: 18px 0; }
+  header.top a { display: flex; align-items: center; gap: 12px; color: var(--text); text-decoration: none; }
+  header.top img { width: 36px; height: 36px; border-radius: 9px; }
+  header.top .lang { margin-left: auto; font-size: 15px; }
+  h1 { font-size: clamp(30px, 4.6vw, 44px); line-height: 1.15; margin: 24px 0 14px; letter-spacing: -.4px; }
+  .lead { font-size: 19px; color: var(--muted); margin: 0 0 8px; }
+  .meta { color: var(--muted); font-size: 14px; margin: 0 0 32px; }
+  h2 { font-size: clamp(23px, 3vw, 29px); margin: 48px 0 10px; letter-spacing: -.2px; padding-top: 28px; border-top: 1px solid var(--line); }
+  h3 { font-size: 19px; margin: 26px 0 6px; }
+  p, li { color: #d3e2df; }
+  li { margin: 6px 0; }
+  .toc { background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; padding: 16px 22px; }
+  .toc ol { margin: 6px 0 0; padding-left: 20px; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 16px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  td:first-child { white-space: nowrap; }
+  td b.c { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; background: var(--c); vertical-align: -1px; }
+  .tip { background: var(--bg2); border-left: 3px solid var(--accent); border-radius: 0 12px 12px 0; padding: 14px 18px; margin: 18px 0; }
+  .tip p { margin: 0; }
+  .app { background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; padding: 22px; margin: 22px 0; }
+  .app p { margin: 0 0 14px; }
+  .cta { display: inline-flex; background: var(--accent); color: var(--accent-ink); font-weight: 700; text-decoration: none;
+    padding: 12px 22px; border-radius: 999px; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; margin-top: 56px; color: var(--muted); font-size: 14px; }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <a href="../../"><img src="../../img/icon.png" alt=""><b>Glimwave</b></a>
+  <a class="lang" href="../../wifi-dead-zones/" hreflang="en" lang="en">English</a>
+</header>
+
+<main>
+<article>
+<h1>Νεκρές ζώνες WiFi: πώς τις βρίσκεις και πού μπαίνει ο router ή το mesh</h1>
+<p class="lead">Τέλειο WiFi στο σαλόνι, τίποτα στην κρεβατοκάμαρα; Ο οδηγός δείχνει πώς βρίσκεις πού ακριβώς πέφτει το
+  σήμα, γιατί συμβαίνει, και ποια λύση δοκιμάζεις πρώτη, από τις δωρεάν μέχρι τις πιο ακριβές.</p>
+<p class="meta">Ενημέρωση 23 Δεκεμβρίου 2026 · από τον developer του Glimwave</p>
+
+<nav class="toc" aria-label="Περιεχόμενα">
+  <b>Περιεχόμενα</b>
+  <ol>
+    <li><a href="#noumera">Τι σημαίνουν τα νούμερα του σήματος</a></li>
+    <li><a href="#wifi-i-syndesi">Πρώτα: φταίει το WiFi ή η σύνδεση;</a></li>
+    <li><a href="#metrisi">Πώς μετράς δωμάτιο-δωμάτιο</a></li>
+    <li><a href="#aities">Τι κόβει το WiFi στο σπίτι</a></li>
+    <li><a href="#lyseis">Λύσεις, από τη φθηνότερη</a></li>
+    <li><a href="#mesh">Πού μπαίνει το mesh ή ο repeater</a></li>
+    <li><a href="#faq">Γρήγορες απαντήσεις</a></li>
+  </ol>
+</nav>
+
+<h2 id="noumera">1. Τι σημαίνουν τα νούμερα του σήματος</h2>
+<p>Οι μπάρες του WiFi λένε λίγα. Η ισχύς του σήματος μετριέται σε <b>dBm</b>, αρνητικό νούμερο: όσο πιο κοντά στο
+  μηδέν, τόσο πιο δυνατό. Στα κινητά και στις εφαρμογές WiFi analyzer εμφανίζεται ως “RSSI” ή “σήμα”.</p>
+<table>
+  <tr><th>Σήμα</th><th>Τι σημαίνει στην πράξη</th></tr>
+  <tr><td><b class="c" style="--c: var(--good)"></b>−30 έως −67 dBm</td><td>Καλό. Βιντεοκλήσεις, streaming 4K και gaming χωρίς πρόβλημα.</td></tr>
+  <tr><td><b class="c" style="--c: var(--mid)"></b>−67 έως −75 dBm</td><td>Δουλεύει, αλλά οριακά. Πέφτει η ταχύτητα, οι κλήσεις κολλάνε πότε-πότε.</td></tr>
+  <tr><td><b class="c" style="--c: var(--bad)"></b>κάτω από −75 dBm</td><td>Αδύναμο. Κάτω από −80 dBm είναι νεκρή ζώνη: συνδεδεμένο, αλλά οι σελίδες μόλις που ανοίγουν.</td></tr>
+</table>
+<p>Η κλίμακα είναι λογαριθμική: κάθε 3 dB είναι η μισή ισχύς. Τα −70 dBm δεν είναι “λίγο χειρότερα” από τα −60 dBm,
+  είναι δέκα φορές πιο αδύναμα.</p>
+
+<h2 id="wifi-i-syndesi">2. Πρώτα: φταίει το WiFi ή η σύνδεση;</h2>
+<p>Πριν αγοράσεις οτιδήποτε, απόκλεισε τη γραμμή. Κάνε speed test <b>δίπλα στον router</b> και μετά στο αργό δωμάτιο.</p>
+<ul>
+  <li><b>Αργό και δίπλα στον router:</b> φταίει η γραμμή, ο πάροχος ή ο ίδιος ο router. Ένα mesh δεν θα το λύσει.</li>
+  <li><b>Γρήγορο δίπλα στον router, αργό στο δωμάτιο:</b> φταίει η κάλυψη WiFi. Συνέχισε παρακάτω.</li>
+  <li><b>Κανονικό και ξαφνικά κόβεται για ένα λεπτό:</b> δες αν κόβονται και οι άλλες συσκευές την ίδια ώρα. Αν κόβεται
+    μόνο μία, φταίει η συσκευή (driver, εξοικονόμηση ενέργειας), όχι η κάλυψη.</li>
+</ul>
+
+<h2 id="metrisi">3. Πώς μετράς δωμάτιο-δωμάτιο</h2>
+<p>Η κάλυψη δεν είναι ένα νούμερο ανά δωμάτιο. Αλλάζει από τη μία άκρη στην άλλη, και μετράει η γωνία όπου κάθεσαι.</p>
+<ol>
+  <li>Ένα κινητό για όλες τις μετρήσεις, συνδεδεμένο στο δικό σου δίκτυο.</li>
+  <li>Περπάτα αργά από τον router προς τα έξω, δωμάτιο-δωμάτιο. Στάσου λίγα δευτερόλεπτα στα σημεία που χρησιμοποιείς:
+    γραφείο, καναπές, κρεβάτι, μπαλκόνι.</li>
+  <li>Σημείωσε (ή άφησε μια εφαρμογή να καταγράψει) τα dBm σε κάθε σημείο και πού πέφτουν κάτω από −67 και κάτω από −75.</li>
+  <li>Μέτρα με τις πόρτες όπως είναι συνήθως. Στο μπαλκόνι μέτρα με κλειστά και ανοιχτά τζάμια: η διαφορά δείχνει αν
+    φταίνε τα τζάμια.</li>
+  <li>Επανέλαβε σε 5 GHz και 2.4 GHz αν ο router τα δείχνει ως ξεχωριστά δίκτυα. Τα 2.4 GHz πάνε πιο μακριά, τα 5 GHz
+    είναι πιο γρήγορα αλλά πέφτουν νωρίτερα πίσω από τοίχους.</li>
+</ol>
+<p>Αυτό που θέλεις στο τέλος είναι μια απλή εικόνα: πού είναι καλό, πού οριακό και πού νεκρό. Αυτή η εικόνα
+  αποφασίζει τη λύση.</p>
+
+<div class="app">
+  <p><b>Να το πω καθαρά: έχω φτιάξει εφαρμογή γι' αυτό.</b> Το Glimwave είναι δωρεάν εφαρμογή Android που κάνει τη
+    μέτρηση για σένα: στρέφεις την κάμερα στο πάτωμα, περπατάς στο σπίτι, και βάφει το πάτωμα πράσινο, πορτοκαλί ή
+    κόκκινο ανάλογα με το σήμα, με τα ίδια όρια που γράφει ο πίνακας. Όταν σταματήσεις, δείχνει το πιο αδύναμο σημείο
+    και το καλύτερο σημείο για mesh. Τη μέθοδο αυτής της σελίδας την κάνεις με οποιοδήποτε WiFi analyzer· το Glimwave
+    απλώς φτιάχνει τον χάρτη.</p>
+  <a class="cta" href="https://play.google.com/store/apps/details?id=gr.wavelens.app&amp;hl=el&amp;utm_source=website&amp;utm_campaign=guide_el">Κατέβασε το Glimwave από το Google Play</a>
+</div>
+
+<h2 id="aities">4. Τι κόβει το WiFi στο σπίτι</h2>
+<p>Η απόσταση μετράει λιγότερο από το τι υπάρχει στη μέση. Οι συνήθεις ύποπτοι, περίπου από τον χειρότερο:</p>
+<ul>
+  <li><b>Μπετό: τοιχία, κολόνες και πλάκες.</b> Ένας τοίχος από μπετό μπορεί να τρώει 10–20 dB. Σε μονοκατοικία ή
+    μεζονέτα με δύο ορόφους, συνήθως χρειάζεται access point ανά όροφο.</li>
+  <li><b>Ενεργειακά τζάμια (low-E).</b> Η λεπτή μεταλλική επίστρωση ανακλά το WiFi, ειδικά τα 5 GHz. Κλασικό σύμπτωμα:
+    χάθηκε το σήμα στο μπαλκόνι μετά τα νέα κουφώματα.</li>
+  <li><b>Μέταλλο:</b> ψυγείο, καλοριφέρ, μεταλλικές ντουλάπες, καθρέφτες, φρεάτιο ασανσέρ, θερμοσίφωνας.</li>
+  <li><b>Νερό:</b> ενυδρεία, μπόιλερ, ακόμα και άνθρωποι. Ένα γεμάτο δωμάτιο ρίχνει λίγο το σήμα.</li>
+  <li><b>Πέτρα και συμπαγές τούβλο.</b> Οι χοντροί παλιοί τοίχοι είναι σχεδόν όσο κακοί όσο το μπετό.</li>
+  <li><b>Παρεμβολές στα 2.4 GHz:</b> φούρνος μικροκυμάτων, baby monitors, και πολλοί γείτονες στο ίδιο κανάλι
+    (κλασικό στις πολυκατοικίες).</li>
+</ul>
+<p>Και το πιο συχνό απ' όλα: <b>πού βρίσκεται ο router</b>. Σε ντουλάπι, πίσω από την τηλεόραση, στο πάτωμα, ή στο
+  ακριανό δωμάτιο όπου μπαίνει η γραμμή του ΟΤΕ.</p>
+
+<h2 id="lyseis">5. Λύσεις, από τη φθηνότερη</h2>
+
+<h3>Δωρεάν: μετακίνησε τον router</h3>
+<p>Κεντρικά, ψηλά, ελεύθερα. Έξω από ντουλάπια, όχι στο πάτωμα, μακριά από την τηλεόραση και μέταλλα. Ακόμα και δύο
+  μέτρα έξω από τη γωνία μπορούν να κάνουν ένα οριακό δωμάτιο καλό. Αν η γραμμή μπαίνει στην άκρη του σπιτιού, ένα πιο
+  μακρύ καλώδιο από την πρίζα τηλεφώνου ή οπτικής μέχρι τον router είναι συχνά η φθηνότερη πραγματική λύση.</p>
+
+<h3>Δωρεάν: καλύτερο κανάλι και μπάντα</h3>
+<p>Με ένα channel analyzer βλέπεις ποια κανάλια χρησιμοποιούν οι γείτονες και πας στο πιο άδειο. Στα 2.4 GHz μόνο τα
+  κανάλια 1, 6 ή 11. Αν τα μακρινά δωμάτια είναι στα 5 GHz και κόβονται, άφησε αυτές τις συσκευές στα 2.4 GHz: πιο
+  αργά, αλλά περνάνε καλύτερα τους τοίχους.</p>
+
+<h3>Φθηνή: παλιός router (π.χ. H300s, Speedport) ως δεύτερο access point</h3>
+<p>Καλώδιο (ή powerline, δες παρακάτω) από τον κύριο router σε <b>LAN</b> θύρα του παλιού, όχι στη WAN. Στον παλιό:
+  DHCP off, σταθερή IP στο ίδιο δίκτυο εκτός εύρους DHCP (π.χ. 192.168.1.2), και ίδιο όνομα και κωδικό WiFi σε
+  διαφορετικό κανάλι. Οι συσκευές περνάνε από τον έναν στον άλλο.</p>
+
+<h3>Μεσαία: powerlines</h3>
+<p>Περνάνε το δίκτυο από την ηλεκτρολογική εγκατάσταση. Στην πράξη δίνουν συνήθως 100–200 Mbps, ανάλογα με τα
+  καλώδια και τι άλλο είναι στην ίδια ασφάλεια. Για VDSL είναι υπεραρκετά· σε οπτική 300 Mbps και πάνω γίνονται το
+  μποτιλιάρισμα.</p>
+
+<h3>Μεσαία έως ακριβή: σύστημα mesh</h3>
+<p>Δύο-τρεις κόμβοι που δουλεύουν ως ένα δίκτυο. Δουλεύει καλύτερα όταν οι κόμβοι συνδέονται με καλώδιο (ενσύρματο
+  backhaul). Με ασύρματο backhaul, όλα κρίνονται από τη θέση (επόμενη ενότητα). Αν βάλεις mesh πίσω από τον router του
+  παρόχου, κλείσε το WiFi του router ή βάλε το mesh σε AP / bridge mode, για να μην έχεις δύο δίκτυα και διπλό NAT.</p>
+
+<h3>Η καλύτερη: καλώδιο σε κάθε ζώνη</h3>
+<p>Ένα access point ανά όροφο ή πτέρυγα, με Ethernet, κερδίζει πάντα κάθε ασύρματη λύση. Αν δεν ανοίγουν τοίχοι,
+  αξίζει να δεις flat καλώδια Ethernet στο σοβατεπί, υπάρχοντα σωληνάκια, ή αντάπτορες MoCA πάνω από το ομοαξονικό της
+  κεραίας.</p>
+
+<div class="tip"><p><b>Μπαλκόνι πίσω από ενεργειακά τζάμια;</b> Ένας πιο δυνατός router μέσα σπάνια βοηθά. Βάλε access
+  point δίπλα σε τμήμα του τοίχου που δεν είναι τζάμι (πάνω από την μπαλκονόπορτα, στην κάσα), ή outdoor access point
+  στο μπαλκόνι με καλώδιο από μέσα.</p></div>
+
+<h2 id="mesh">6. Πού μπαίνει το mesh ή ο repeater</h2>
+<p>Το πιο συχνό λάθος είναι να μπει ο κόμβος μέσα στη νεκρή ζώνη. Ένας ασύρματος κόμβος ή repeater μεταδίδει μόνο ό,τι
+  λαμβάνει, οπότε στη νεκρή ζώνη αναμεταδίδει αδύναμο σήμα.</p>
+<ul>
+  <li>Βάλ' τον περίπου <b>στη μέση</b> ανάμεσα στον router και στο αδύναμο σημείο.</li>
+  <li>Έλεγξε ότι εκεί το σήμα του router είναι γύρω στα <b>−65 dBm ή καλύτερα</b>. Αυτό ζητάνε οι περισσότεροι
+    κατασκευαστές.</li>
+  <li>Ελεύθερα και στο ύψος τραπεζιού ή πιο ψηλά, όχι πίσω από έπιπλα.</li>
+  <li>Με καλώδιο στον κόμβο (ενσύρματο backhaul), ξέχνα τον κανόνα της μέσης και βάλ' τον κατευθείαν στο αδύναμο σημείο.</li>
+  <li>Μετά, <b>μέτρα ξανά</b> και σύγκρινε με την πρώτη μέτρηση. Αν η αδύναμη περιοχή δεν μίκρυνε, φέρε τον κόμβο λίγα
+    μέτρα προς τον router και ξαναμέτρα.</li>
+</ul>
+
+<h2 id="faq">7. Γρήγορες απαντήσεις</h2>
+<h3>Πόσο σήμα WiFi είναι αρκετό;</h3>
+<p>Γύρω στα −67 dBm ή καλύτερα για κλήσεις και streaming. Από −67 έως −75 dBm δουλεύει, αλλά οριακά. Κάτω από
+  −75 dBm, και ειδικά κάτω από −80 dBm, είναι πρακτικά νεκρή ζώνη.</p>
+<h3>Δουλεύουν τα WiFi extenders;</h3>
+<p>Ένας απλός extender μοιράζει στη μέση την ταχύτητα που αναμεταδίδει και βοηθά μόνο αν μπει εκεί που το σήμα είναι
+  ακόμα καλό. Για περισσότερα από ένα δωμάτια, mesh ή access point με καλώδιο δουλεύουν καλύτερα.</p>
+<h3>Γιατί χειροτερεύει το WiFi το βράδυ;</h3>
+<p>Συνήθως επειδή περισσότεροι γείτονες είναι στο ίδιο κανάλι. Έλεγξε με channel analyzer εκείνη την ώρα και άλλαξε κανάλι.</p>
+<h3>2.4 GHz ή 5 GHz για τα μακρινά δωμάτια;</h3>
+<p>Τα 2.4 GHz πάνε πιο μακριά και περνάνε καλύτερα τους τοίχους· τα 5 GHz είναι πιο γρήγορα από κοντά. Τα μακρινά
+  δωμάτια συχνά τα πάνε καλύτερα στα 2.4 GHz.</p>
+
+</article>
+</main>
+
+<footer>
+  Το <a href="../../">Glimwave</a> το φτιάχνει ανεξάρτητος developer. ·
+  <a href="../../wifi-dead-zones/" hreflang="en">This guide in English</a> ·
+  Το Google Play είναι εμπορικό σήμα της Google LLC.
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to find Wi-Fi dead zones and where to put your router or mesh node</title>
+<meta name="description" content="A practical guide to Wi-Fi dead zones at home: what signal numbers mean, what blocks Wi-Fi, how to measure room by room, and where a router, access point or mesh node should go.">
+<link rel="canonical" href="https://johnytripidakis.github.io/glimwave/wifi-dead-zones/">
+<link rel="alternate" hreflang="en" href="https://johnytripidakis.github.io/glimwave/wifi-dead-zones/">
+<link rel="alternate" hreflang="el" href="https://johnytripidakis.github.io/glimwave/el/nekres-zones-wifi/">
+<link rel="alternate" hreflang="x-default" href="https://johnytripidakis.github.io/glimwave/wifi-dead-zones/">
+<link rel="icon" href="../img/icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to find Wi-Fi dead zones and where to put your mesh node">
+<meta property="og:description" content="What signal numbers mean, what blocks Wi-Fi, and where a router, access point or mesh node should go.">
+<meta property="og:image" content="https://johnytripidakis.github.io/glimwave/img/og.jpg">
+<meta property="og:url" content="https://johnytripidakis.github.io/glimwave/wifi-dead-zones/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to find Wi-Fi dead zones and where to put your router or mesh node",
+  "inLanguage": "en",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "author": {"@type": "Organization", "name": "Glimwave", "url": "https://johnytripidakis.github.io/glimwave/"},
+  "image": "https://johnytripidakis.github.io/glimwave/img/og.jpg",
+  "mainEntityOfPage": "https://johnytripidakis.github.io/glimwave/wifi-dead-zones/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "What Wi-Fi signal strength is good enough?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Around -67 dBm or better is good for video calls and streaming. Between -67 and -75 dBm things work but slow down and drop now and then. Below -75 dBm, and especially below -80 dBm, expect a dead zone: the phone may show a bar or two but pages barely load."}},
+    {"@type": "Question", "name": "Where should I put a mesh node or repeater?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Not in the dead zone itself. Put it roughly halfway between the router and the weak area, at a spot where the signal from the router is still about -65 dBm or better. A repeater can only pass on what it receives. If you can run a cable to the node (wired backhaul), place it in the weak area instead."}},
+    {"@type": "Question", "name": "Why is there no Wi-Fi on my balcony after new windows?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Energy-saving (low-E) glass has a thin metal coating that reflects Wi-Fi, especially 5 GHz. A stronger router inside rarely helps. Put an access point next to a part of the wall that is not glass, or an outdoor access point on the balcony with a cable from inside."}},
+    {"@type": "Question", "name": "Is it my Wi-Fi or my internet that is slow?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Run a speed test right next to the router, then in the slow room. If it is slow next to the router too, the problem is the internet line or the router. If it is fast next to the router and slow in the room, it is Wi-Fi coverage."}},
+    {"@type": "Question", "name": "Can I use an old router as a second access point?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes. Connect a cable (or a powerline adapter) from the main router to a LAN port of the old router, not the WAN port, turn off DHCP on it, give it a fixed IP address in the same network outside the DHCP range, and use the same Wi-Fi name and password on a different channel."}}
+  ]
+}
+</script>
+<style>
+  :root {
+    --bg: #0b1614; --bg2: #102320; --text: #e8f1ef; --muted: #a7bdb8;
+    --accent: #3fd6b0; --accent-ink: #062a22; --line: #21423b;
+    --good: #3ccf7a; --mid: #f2b33d; --bad: #ef5b4c;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 17px/1.7 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--accent); }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 22px; }
+  header.top { display: flex; align-items: center; gap: 12px; padding: 18px 0; }
+  header.top a { display: flex; align-items: center; gap: 12px; color: var(--text); text-decoration: none; }
+  header.top img { width: 36px; height: 36px; border-radius: 9px; }
+  header.top .lang { margin-left: auto; font-size: 15px; }
+  h1 { font-size: clamp(30px, 4.6vw, 44px); line-height: 1.15; margin: 24px 0 14px; letter-spacing: -.4px; }
+  .lead { font-size: 19px; color: var(--muted); margin: 0 0 8px; }
+  .meta { color: var(--muted); font-size: 14px; margin: 0 0 32px; }
+  h2 { font-size: clamp(23px, 3vw, 29px); margin: 48px 0 10px; letter-spacing: -.2px; padding-top: 28px; border-top: 1px solid var(--line); }
+  h3 { font-size: 19px; margin: 26px 0 6px; }
+  p, li { color: #d3e2df; }
+  li { margin: 6px 0; }
+  .toc { background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; padding: 16px 22px; }
+  .toc ol { margin: 6px 0 0; padding-left: 20px; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 16px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  td:first-child { white-space: nowrap; }
+  td b.c { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; background: var(--c); vertical-align: -1px; }
+  .tip { background: var(--bg2); border-left: 3px solid var(--accent); border-radius: 0 12px 12px 0; padding: 14px 18px; margin: 18px 0; }
+  .tip p { margin: 0; }
+  .app { background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; padding: 22px; margin: 22px 0; }
+  .app p { margin: 0 0 14px; }
+  .cta { display: inline-flex; background: var(--accent); color: var(--accent-ink); font-weight: 700; text-decoration: none;
+    padding: 12px 22px; border-radius: 999px; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; margin-top: 56px; color: var(--muted); font-size: 14px; }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <a href="../"><img src="../img/icon.png" alt=""><b>Glimwave</b></a>
+  <a class="lang" href="../el/nekres-zones-wifi/" hreflang="el" lang="el">Ελληνικά</a>
+</header>
+
+<main>
+<article>
+<h1>How to find Wi-Fi dead zones and where to put your router or mesh node</h1>
+<p class="lead">Wi-Fi great in the living room, useless in the bedroom? This guide shows how to find exactly where the
+  signal drops, why it happens, and which fix to try first, from free to paid.</p>
+<p class="meta">Updated 23 December 2026 · by the developer of Glimwave</p>
+
+<nav class="toc" aria-label="Contents">
+  <b>Contents</b>
+  <ol>
+    <li><a href="#numbers">What the signal numbers mean</a></li>
+    <li><a href="#wifi-or-internet">First: is it Wi-Fi or the internet?</a></li>
+    <li><a href="#measure">How to measure room by room</a></li>
+    <li><a href="#causes">What blocks Wi-Fi at home</a></li>
+    <li><a href="#fixes">Fixes, cheapest first</a></li>
+    <li><a href="#mesh">Where to put a mesh node or repeater</a></li>
+    <li><a href="#faq">Quick answers</a></li>
+  </ol>
+</nav>
+
+<h2 id="numbers">1. What the signal numbers mean</h2>
+<p>Wi-Fi bars are vague. Signal strength is measured in <b>dBm</b>, a negative number: the closer to zero, the
+  stronger. Phones and Wi-Fi analyzer apps show it as “RSSI” or “signal”.</p>
+<table>
+  <tr><th>Signal</th><th>What it means in practice</th></tr>
+  <tr><td><b class="c" style="--c: var(--good)"></b>−30 to −67 dBm</td><td>Good. Video calls, 4K streaming and gaming work fine.</td></tr>
+  <tr><td><b class="c" style="--c: var(--mid)"></b>−67 to −75 dBm</td><td>Usable but fragile. Speed drops, calls stutter now and then.</td></tr>
+  <tr><td><b class="c" style="--c: var(--bad)"></b>below −75 dBm</td><td>Weak. Below about −80 dBm it is a dead zone: connected, but pages barely load.</td></tr>
+</table>
+<p>The scale is logarithmic: every 3 dB is half the power. −70 dBm is not “a little worse” than −60 dBm; it is ten
+  times weaker.</p>
+
+<h2 id="wifi-or-internet">2. First: is it Wi-Fi or the internet?</h2>
+<p>Before buying anything, rule out the line itself. Run a speed test standing <b>next to the router</b>, then in the
+  slow room.</p>
+<ul>
+  <li><b>Slow next to the router too:</b> the problem is the internet line, the provider or the router itself. A mesh
+    system will not fix it.</li>
+  <li><b>Fast next to the router, slow in the room:</b> it is Wi-Fi coverage. Read on.</li>
+  <li><b>Fast in some tests, then drops for a minute:</b> check whether other devices drop at the same time. If only one
+    device does, it is that device (driver, power saving), not the coverage.</li>
+</ul>
+
+<h2 id="measure">3. How to measure room by room</h2>
+<p>Coverage is not one number per room. It changes from one side of a room to the other, and the corner where you
+  actually sit is what matters.</p>
+<ol>
+  <li>Use one phone for all measurements, connected to your own network.</li>
+  <li>Walk slowly from the router outwards, room by room. Stop for a few seconds in the places you use: desk, sofa,
+    bed, balcony.</li>
+  <li>Write down (or let an app record) the dBm at each spot, and note where it falls below −67 and below −75.</li>
+  <li>Do it with doors as they usually are. For balconies, measure with windows closed and open: the difference tells
+    you whether the glass is the problem.</li>
+  <li>Repeat on 5 GHz and 2.4 GHz if your router shows them as separate networks. 2.4 GHz reaches further; 5 GHz is
+    faster but drops off sooner behind walls.</li>
+</ol>
+<p>The result you want is a simple picture: where it is good, where it is fragile, and where it is dead. That picture
+  decides the fix.</p>
+
+<div class="app">
+  <p><b>Disclosure: I made an app for this.</b> Glimwave is a free Android app that does the walk for you: point the
+    camera at the floor, walk through your home, and it paints the floor green, amber or red by signal strength, using
+    the thresholds above. When you stop, it marks the weakest spot and the best spot for a mesh node. Any Wi-Fi
+    analyzer app works for the method on this page; Glimwave just draws the map.</p>
+  <a class="cta" href="https://play.google.com/store/apps/details?id=gr.wavelens.app&amp;utm_source=website&amp;utm_campaign=guide_en">Get Glimwave on Google Play</a>
+</div>
+
+<h2 id="causes">4. What blocks Wi-Fi at home</h2>
+<p>Distance matters less than what is in the way. The usual suspects, roughly from worst to mildest:</p>
+<ul>
+  <li><b>Reinforced concrete walls and floors.</b> One concrete wall can cost 10–20 dB. Two floors of concrete
+    usually means a separate access point per floor.</li>
+  <li><b>Energy-saving (low-E) windows.</b> Their thin metal coating reflects Wi-Fi, especially 5 GHz. A typical sign:
+    the balcony lost signal after new windows went in.</li>
+  <li><b>Metal:</b> fridges, radiators, metal cabinets, mirrors with metal backing, foil-backed insulation, elevator
+    shafts.</li>
+  <li><b>Water:</b> aquariums, boilers, and yes, people. A full room weakens the signal a little.</li>
+  <li><b>Brick and stone walls.</b> Thick traditional walls are almost as bad as concrete.</li>
+  <li><b>Interference on 2.4 GHz:</b> microwave ovens, baby monitors, and many neighbours on the same channel.</li>
+</ul>
+<p>And the most common one of all: <b>where the router sits</b>. In a cabinet, behind the TV, on the floor or in the
+  corner room where the line comes in.</p>
+
+<h2 id="fixes">5. Fixes, cheapest first</h2>
+
+<h3>Free: move the router</h3>
+<p>Central, high, in the open. Out of cabinets, off the floor, away from the TV and metal. Moving it even two metres
+  out of a corner can turn a fragile room into a good one. If the line comes in at the corner of the home, a longer
+  cable from the wall socket to the router is often the cheapest real fix.</p>
+
+<h3>Free: pick a better channel and band</h3>
+<p>Use a channel analyzer to see which channels your neighbours use and move to the least crowded one. On 2.4 GHz use
+  only channels 1, 6 or 11. If the far rooms are on 5 GHz and dropping, let those devices use 2.4 GHz: slower, but it
+  goes through walls better.</p>
+
+<h3>Cheap: an old router as a second access point</h3>
+<p>Run a cable (or powerline, see below) from the main router to a <b>LAN</b> port of the old router, not the WAN port.
+  On the old router: turn off DHCP, give it a fixed IP address in the same network outside the DHCP range (for example
+  192.168.1.2), and use the same Wi-Fi name and password on a different channel. Devices then move between the two.</p>
+
+<h3>Mid: powerline adapters</h3>
+<p>They carry the network over the electrical wiring. Real-world speed is usually 100–200 Mbps and depends a lot on the
+  wiring and what else is on the same circuit. Fine for VDSL; on fibre at 300 Mbps or more they become the bottleneck.</p>
+
+<h3>Mid to high: a mesh system</h3>
+<p>Two or three nodes that work as one network. Best when the nodes are connected by cable (wired backhaul). Over
+  wireless backhaul, placement decides everything (next section). If you add mesh to a provider's router, turn off the
+  provider router's Wi-Fi or put the mesh in access point / bridge mode, so you do not end up with two networks and
+  double NAT fighting each other.</p>
+
+<h3>Best: cable to each area</h3>
+<p>An access point per floor or per wing, connected by Ethernet, always beats any wireless fix. If walls cannot be
+  opened, flat Ethernet cables along skirting boards, existing conduit, or MoCA adapters over TV coax cable are worth a
+  look.</p>
+
+<div class="tip"><p><b>Balcony behind low-E glass?</b> A stronger router inside rarely helps. Put an access point next
+  to a part of the wall that is not glass (above the balcony door, on the frame), or an outdoor access point on the
+  balcony with a cable from inside.</p></div>
+
+<h2 id="mesh">6. Where to put a mesh node or repeater</h2>
+<p>The most common mistake is putting the node in the dead zone. A wireless node or repeater can only pass on what it
+  receives, so in a dead zone it repeats a weak signal.</p>
+<ul>
+  <li>Place it roughly <b>halfway</b> between the router and the weak area.</li>
+  <li>Check that the signal from the router at that spot is about <b>−65 dBm or better</b>. Most vendors ask for
+    about this.</li>
+  <li>Keep it in the open and at table height or higher, not behind furniture.</li>
+  <li>With cable to the node (wired backhaul), ignore the halfway rule and put it right in the weak area.</li>
+  <li>After placing it, <b>measure again</b> and compare with the first walk. If the weak area did not shrink, move the
+    node a few metres towards the router and repeat.</li>
+</ul>
+
+<h2 id="faq">7. Quick answers</h2>
+<h3>What Wi-Fi signal strength is good enough?</h3>
+<p>About −67 dBm or better for calls and streaming. −67 to −75 dBm works but is fragile. Below −75 dBm, and
+  especially −80 dBm, it is effectively a dead zone.</p>
+<h3>Do Wi-Fi extenders work?</h3>
+<p>A plain extender halves the speed it repeats and only helps when placed where the signal is still good. For
+  anything more than one room, a mesh system or a cabled access point works better.</p>
+<h3>Why did my Wi-Fi get worse in the evening?</h3>
+<p>Usually more neighbours on the same channel. Check with a channel analyzer at that time and change channel.</p>
+<h3>2.4 GHz or 5 GHz for far rooms?</h3>
+<p>2.4 GHz reaches further and passes walls better; 5 GHz is faster nearby. Far rooms are often better off on
+  2.4 GHz.</p>
+
+</article>
+</main>
+
+<footer>
+  <a href="../">Glimwave</a> is made by an independent developer. ·
+  <a href="../el/nekres-zones-wifi/" hreflang="el">Αυτός ο οδηγός στα Ελληνικά</a> ·
+  Google Play is a trademark of Google LLC.
+</footer>
+
+</div>
+</body>
+</html>

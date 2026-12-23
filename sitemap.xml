@@ -1,4 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://johnytripidakis.github.io/glimwave/</loc><lastmod>2026-12-18</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://johnytripidakis.github.io/glimwave/</loc><lastmod>2026-12-23</lastmod></url>
+  <url>
+    <loc>https://johnytripidakis.github.io/glimwave/wifi-dead-zones/</loc><lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://johnytripidakis.github.io/glimwave/wifi-dead-zones/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://johnytripidakis.github.io/glimwave/el/nekres-zones-wifi/"/>
+  </url>
+  <url>
+    <loc>https://johnytripidakis.github.io/glimwave/el/nekres-zones-wifi/</loc><lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://johnytripidakis.github.io/glimwave/wifi-dead-zones/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://johnytripidakis.github.io/glimwave/el/nekres-zones-wifi/"/>
+  </url>
 </urlset>
